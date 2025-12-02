@@ -1,0 +1,62 @@
+# Basic Arithmetic
+11
+4
+12
+13
+8
+16
+
+# Complex Parentheses
+36
+20
+4
+18
+49
+28
+
+# Division Edge Cases
+3
+-3
+-3
+3
+4
+-4
+2
+-2
+
+# Mixed Operations
+18
+22
+25
+24
+27
+15
+
+# Long Expressions
+30
+54
+40
+6
+
+# Special Cases
+1
+999999
+15
+15
+2
+15
+8
+
+# Spaced Expressions
+16
+16
+8
+12
+32
+
+# Large Values
+425
+600
+80
+425
+2000

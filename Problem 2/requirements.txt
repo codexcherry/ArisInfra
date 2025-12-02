@@ -1,0 +1,13 @@
+# GPS Data Processing Requirements
+# Install with: pip install -r requirements.txt
+
+folium          # Interactive mapping and visualization
+numpy       # Numerical computations and array operations
+scikit-learn    # Machine learning algorithms (clustering)
+geopy      # Geospatial calculations and utilities
+scipy          # Spatial data structures (KDTree for optimized idling detection)
+
+# Optional but recommended for enhanced performance
+pandas        # Data manipulation and analysis
+matplotlib     # Additional plotting capabilities
+seaborn      # Statistical data visualization

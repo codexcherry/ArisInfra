@@ -1,0 +1,38 @@
+SAMPLE OUTPUT FOR PROBLEM 4: STOCK CHART ANALYSIS
+================================================
+
+The program outputs exactly two lines matching the problem document format:
+
+Price at 2025-06-15 12:00 : 151.01
+Predicted price at 2026-02-26 14:00: 155.25
+
+USAGE:
+------
+1. With default timestamps (from problem example):
+   python solution.py
+   
+   Output:
+   Price at 2025-06-15 12:00 : 151.01
+   Predicted price at 2026-02-26 14:00: 155.25
+
+2. With custom timestamps:
+   python solution.py "2025-03-15 10:00" "2026-05-20 15:00"
+   
+   Output:
+   Price at 2025-03-15 10:00 : 134.39
+   Predicted price at 2026-05-20 15:00: 90.79
+
+OUTPUT FORMAT:
+--------------
+- Line 1: "Price at <T_query> : <value>"
+- Line 2: "Predicted price at <T_future>: <value>"
+- Values are rounded to 2 decimal places
+- Exact format matches problem document specification
+
+NOTES:
+------
+- The program processes the chart image silently
+- Only outputs the two required price values
+- All analysis happens in the background
+- Uses optimized O(log n) binary search for lookups
+- Uses O(1) cached range checks for validation

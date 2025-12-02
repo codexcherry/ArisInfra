@@ -1,0 +1,16 @@
+# World-Class Stock Chart Analysis Requirements
+# Install with: pip install -r requirements.txt
+
+# Essential Dependencies
+Pillow         # Image processing and manipulation
+numpy              # Numerical computations
+
+# Evaluation and Metrics Libraries
+scikit-learn        # Machine learning metrics (MAE, MSE, R², MAPE)
+scipy               # Statistical tests and interpolation
+pandas              # Data manipulation for test cases
+
+# Optional Advanced Dependencies
+matplotlib          # Visualization for accuracy plots
+seaborn         # Statistical visualization
+statsmodels         # Advanced statistical metrics and tests

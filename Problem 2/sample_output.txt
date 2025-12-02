@@ -1,0 +1,5 @@
+gps_analysis_dataset_1.html
+gps_analysis_dataset_2.html
+
+Dataset 1: 150 points, 20 jitters (13.3%), 1 idling cluster (4 points)
+Dataset 2: 87 points, 10 jitters (11.5%), 1 idling cluster (29 points)

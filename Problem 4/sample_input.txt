@@ -1,0 +1,43 @@
+SAMPLE INPUT FOR PROBLEM 4: STOCK CHART ANALYSIS
+===============================================
+
+Input Files:
+1. Problem4_input_Stock.png - Yahoo Finance 1-year stock chart image
+
+Query Timestamps:
+1. T_query: 2025-06-15 12:00 (within chart range)
+2. T_future: 2026-02-26 14:00 (future prediction)
+
+Expected Input Format:
+- Stock chart image in PNG or JPG format
+- Clear visibility of price line (blue line in Yahoo Finance)
+- Readable time and price axes
+- Full year coverage (2025 in this case)
+
+Chart Specifications:
+- Price range: Approximately $130-$210
+- Time range: 2025-01-01 to 2025-12-31
+- Format: Yahoo Finance standard layout
+- Resolution: High enough for sub-pixel accuracy
+
+Sample Query Commands:
+```python
+# Initialize analyzer
+analyzer = WorldClassStockAnalyzer()
+
+# Analyze chart
+results = analyzer.analyze_chart("Problem4_input_Stock.png") //line 1095
+
+# Price lookup query
+price_result = analyzer.lookup_price("2025-06-15 12:00")
+
+# Future prediction query  
+prediction_result = analyzer.predict_future_price("2026-02-26 14:00")
+```
+
+Input Validation:
+- Image file must exist and be readable
+- Timestamps must be in YYYY-MM-DD HH:MM format
+- Query timestamps should be within reasonable range
+- Future timestamps should be beyond chart end date
+

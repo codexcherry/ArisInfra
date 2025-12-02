@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_f0dbdb70dc7a8daa3ae6773f89c4362a {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style='position: fixed; 
+                    top: 10px; right: 10px; width: 300px; height: 200px; 
+                    background-color: white; border:2px solid grey; z-index:9999; 
+                    font-size:14px; padding: 10px'>
+        <h4>GPS Analysis Statistics</h4>
+        <p><b>Total Points:</b> 150</p>
+        <p><b>Jitter Points:</b> 20 (13.3%)</p>
+        <p><b>Clean Points:</b> 130</p>
+        <p><b>Idling Clusters:</b> 1</p>
+        <p><b>Idling Points:</b> 6 (4.0%)</p>
+        </div>
+        
+    
+            <div class="folium-map" id="map_f0dbdb70dc7a8daa3ae6773f89c4362a" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_f0dbdb70dc7a8daa3ae6773f89c4362a = L.map(
+                "map_f0dbdb70dc7a8daa3ae6773f89c4362a",
+                {
+                    center: [19.685501746000003, 73.01296984800001],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 13,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_4beedd7b1cdbe8e559ca9b7840382fc0 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_4beedd7b1cdbe8e559ca9b7840382fc0.addTo(map_f0dbdb70dc7a8daa3ae6773f89c4362a);
+        
+    
+            var tile_layer_73be2e31887f3e6f1a981f3f9cf0b36e = L.tileLayer(
+                "Stamen Terrain",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Map tiles by Stamen Design, under CC BY 3.0. Data by OpenStreetMap, under ODbL.",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_73be2e31887f3e6f1a981f3f9cf0b36e.addTo(map_f0dbdb70dc7a8daa3ae6773f89c4362a);
+        
+    
+            var tile_layer_d2592ed8d224082ea7de0f70e1e6873a = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_d2592ed8d224082ea7de0f70e1e6873a.addTo(map_f0dbdb70dc7a8daa3ae6773f89c4362a);
+        
+    
+            var feature_group_71efea80417b03a2f7d9e4867a6b6f71 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_a53255ab88ca31549f4581e44903d017 = L.polyline(
+                [[19.6587516666667, 73.1487366666667], [19.6592766666667, 73.1493433333333], [19.6613583333333, 73.1518583333333], [19.6631083333333, 73.16687], [19.706217, 72.902158], [19.706217, 72.902158], [19.7062166, 72.902158], [19.665814, 73.159924], [19.665814, 73.159924], [19.6530657, 73.1496241], [19.660102, 73.1526208], [19.653066, 73.149624], [19.660102, 73.152621], [19.652003, 73.133986], [19.6526516666667, 73.1388333333333], [19.652655, 73.1387583333333], [19.6528916666667, 73.13563], [19.6533066666667, 73.1300533333333], [19.6541633333333, 73.1231883333333], [19.6548016666667, 73.11955], [19.6552233333333, 73.1186633333333], [19.65563, 73.1179883333333], [19.6569366666667, 73.11608], [19.65996, 73.1113233333333], [19.6599666666667, 73.111255], [19.6602983333333, 73.1086266666667], [19.6605083333333, 73.1076283333333], [19.6617816666667, 73.1045733333333], [19.6641066666667, 73.0985116666667], [19.6653566666667, 73.0956616666667], [19.6662833333333, 73.0916683333333], [19.66661, 73.0891216666667], [19.6666416666667, 73.0873716666667], [19.6669233333333, 73.0853783333333], [19.6670683333333, 73.0849416666667], [19.668155, 73.0821566666667], [19.6687216666667, 73.0802683333333], [19.6689716666667, 73.078285], [19.66933, 73.0757133333333], [19.6696266666667, 73.0728583333333], [19.6701733333333, 73.0681433333333], [19.67022, 73.0676516666667], [19.67014, 73.0671816666667], [19.670145, 73.0671616666667], [19.6701483333333, 73.0671633333333], [19.6701433333333, 73.0671616666667], [19.6701433333333, 73.0671616666667], [19.6701433333333, 73.0671616666667], [19.6701433333333, 73.0671616666667], [19.67018, 73.0671716666667], [19.6702033333333, 73.0671583333333], [19.6782702, 73.0731197], [19.6615654, 73.0842156], [19.67827, 73.07312], [19.67827, 73.07312], [19.67827, 73.07312], [19.67827, 73.07312], [19.67827, 73.07312], [19.661565, 73.084216], [19.685104, 73.016928], [19.67823, 73.018975], [19.67825, 73.0188966666667], [19.6792366666667, 73.016595], [19.6794066666667, 73.0154966666667], [19.6793433333333, 73.0153483333333], [19.6786633333333, 73.0144766666667], [19.6786033333333, 73.014395], [19.678415, 73.0135566666667], [19.678395, 73.0103533333333], [19.67846, 73.009845], [19.6785433333333, 73.0072216666667], [19.6786833333333, 73.0061066666667], [19.6792933333333, 73.00306], [19.6815766666667, 73.0003116666667], [19.6824566666667, 72.9998233333333], [19.68386, 72.99927], [19.685515, 72.9986316666667], [19.6859416666667, 72.9982766666667], [19.6864083333333, 72.9978716666667], [19.6870116666667, 72.9976483333333], [19.687575, 72.9975216666667], [19.6895466666667, 72.996315], [19.6904766666667, 72.99559], [19.6905816666667, 72.99551], [19.691415, 72.994725], [19.6914333333333, 72.99469], [19.6926816666667, 72.992425], [19.6940266666667, 72.990435], [19.6953666666667, 72.98861], [19.69554, 72.988525], [19.6962666666667, 72.98798], [19.696285, 72.9879166666667], [19.6963416666667, 72.9877866666667], [19.6964483333333, 72.9872483333333], [19.6963383333333, 72.98626], [19.6966266666667, 72.98566], [19.697315, 72.9846366666667], [19.6980366666667, 72.9836916666667], [19.6980633333333, 72.9835516666667], [19.698105, 72.9834766666667], [19.70598, 72.9692283333333], [19.70629, 72.9677983333333], [19.7070433333333, 72.965805], [19.707585, 72.9642616666667], [19.7080116666667, 72.9623316666667], [19.709945, 72.959375], [19.7127383333333, 72.9545016666667], [19.7129466666667, 72.9542133333333], [19.71543, 72.9514133333333], [19.719345, 72.9477916666667], [19.7193983333333, 72.94757], [19.71946, 72.94627], [19.7192016666667, 72.94062], [19.7193033333333, 72.9400783333333], [19.7196466666667, 72.9364816666667], [19.7196116666667, 72.936005], [19.7197216666667, 72.93537], [19.7197016666667, 72.93461], [19.7196516666667, 72.934585], [19.719335, 72.9347316666667], [19.7192316666667, 72.9348433333333], [19.7191533333333, 72.9348866666667], [19.7180516666667, 72.9354466666667], [19.7174316666667, 72.935535], [19.7161483333333, 72.9353183333333], [19.7150566666667, 72.93459], [19.7131216666667, 72.931955], [19.711835, 72.9302916666667], [19.7114416666667, 72.9297583333333], [19.711235, 72.92952], [19.70907, 72.9266583333333], [19.70907, 72.9266583333333], [19.7068166666667, 72.9180533333333], [19.7067633333333, 72.9176383333333], [19.705845, 72.9119733333333], [19.7043766666667, 72.9103833333333], [19.7043766666667, 72.9103833333333], [19.7031283333333, 72.909935], [19.69654, 72.909615], [19.6953616666667, 72.9097383333333], [19.6919933333333, 72.910905], [19.69035, 72.9103766666667], [19.6884966666667, 72.9095916666667], [19.6869316666667, 72.9092616666667], [19.6794, 72.9078383333333], [19.679295, 72.90777], [19.6769516666667, 72.9062833333333], [19.6752283333333, 72.9060816666667], [19.6731016666667, 72.906075], [19.6650283333333, 72.9063033333333]],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "gray", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_71efea80417b03a2f7d9e4867a6b6f71);
+        
+    
+        var popup_8c0fc3113a549040b583948ea2ff78ee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b001879d61903e7a620d0ac8a57ba240 = $(`<div id="html_b001879d61903e7a620d0ac8a57ba240" style="width: 100.0%; height: 100.0%;">Original GPS Route</div>`)[0];
+                popup_8c0fc3113a549040b583948ea2ff78ee.setContent(html_b001879d61903e7a620d0ac8a57ba240);
+            
+        
+
+        poly_line_a53255ab88ca31549f4581e44903d017.bindPopup(popup_8c0fc3113a549040b583948ea2ff78ee)
+        ;
+
+        
+    
+    
+            feature_group_71efea80417b03a2f7d9e4867a6b6f71.addTo(map_f0dbdb70dc7a8daa3ae6773f89c4362a);
+        
+    
+            var feature_group_9a6aae15a623777457112c112d567437 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var poly_line_153366ce7eac7129ba74f2501c39a822 = L.polyline(
+                [[19.667524909090936, 73.10406963636365], [19.668276380952403, 73.0947436190476], [19.67474377083335, 73.05327925], [19.663553916666686, 73.09535597916665], [19.65947545833335, 73.10752266666664], [19.653054062500022, 73.13401614583333], [19.653494895833354, 73.12958697916666], [19.6540959375, 73.12478291666665], [19.654677708333338, 73.12118364583333], [19.655302187499995, 73.11894572916664], [19.656236458333336, 73.11711916666664], [19.65742312500001, 73.11526572916665], [19.658895416666677, 73.1126984375], [19.65971656250001, 73.11092479166666], [19.660418645833328, 73.10876270833333], [19.661089791666665, 73.10655645833333], [19.662240312500014, 73.10340229166667], [19.66372739583335, 73.09939802083335], [19.665005833333353, 73.09574375000001], [19.66594354166667, 73.09225791666668], [19.6664371875, 73.08962062500001], [19.666697083333332, 73.08755937500001], [19.66701249999999, 73.08573541666668], [19.667398229166658, 73.08422093750002], [19.668005625, 73.08224354166668], [19.66853166666668, 73.08026531249999], [19.66897177083336, 73.07798031249999], [19.66934781250001, 73.0752833333333], [19.669665833333344, 73.07253708333332], [19.669969999999996, 73.06976125], [19.670112708333335, 73.06824531250003], [19.670161145833326, 73.06738395833337], [19.670153854166657, 73.06722697916669], [19.670145104166643, 73.06716479166668], [19.67014447916664, 73.0671619791667], [19.670143958333302, 73.06716187500004], [19.67014791666664, 73.0671629166667], [19.671166041666645, 73.06790833333336], [19.672696666666656, 73.06902739583337], [19.675737291666664, 73.07125989583335], [19.677256250000003, 73.06559854166667], [19.678387083333337, 73.05588750000001], [19.678585833333344, 73.03498489583336], [19.678976041666683, 73.02373041666668], [19.679125416666675, 73.01597229166669], [19.67912187499999, 73.01524937500002], [19.678841458333313, 73.01463729166669], [19.678645729166643, 73.01386708333334], [19.67848322916666, 73.01276427083334], [19.678455520833324, 73.01097239583333], [19.678485729166656, 73.00944510416667], [19.678629166666642, 73.00737572916668], [19.679105208333315, 73.00548739583337], [19.67990874999999, 73.00323156250002], [19.681237291666676, 73.00132958333336], [19.682541666666683, 73.00006677083333], [19.68388197916668, 72.99926010416668], [19.68501406250001, 72.99873875000002], [19.685822708333344, 72.99831291666669], [19.686468125000005, 72.99795697916669], [19.68718729166668, 72.99757833333335], [19.688055937500014, 72.99712145833334], [19.689163854166694, 72.99647135416667], [19.69007656250003, 72.99584427083333], [19.690695312500022, 72.9953759375], [19.691303229166675, 72.99468625], [19.69188166666667, 72.99384250000001], [19.692877083333354, 72.9922871875], [19.69389072916669, 72.99075906250002], [19.694924791666693, 72.98933437500001], [19.695547708333354, 72.98860145833335], [19.696030729166687, 72.98812489583335], [19.696219479166675, 72.98789666666669], [19.696341250000007, 72.98754343750001], [19.696409583333327, 72.98704895833333], [19.696535520833326, 72.98632072916668], [19.69685562500001, 72.985533125], [19.69729270833334, 72.98471864583335], [19.697738645833343, 72.98406177083336], [19.698962187499998, 72.98190906250004], [19.700588333333332, 72.97888625000003], [19.703704895833326, 72.97299427083334], [19.705511874999996, 72.96921041666666], [19.706991770833323, 72.965883125], [19.707696562499997, 72.96402041666668], [19.70876395833334, 72.96159458333337], [19.71018645833334, 72.95898125000001], [19.71199927083333, 72.95595406250001], [19.713797812500005, 72.95358489583332], [19.715858020833334, 72.95116489583333], [19.71783552083333, 72.94904166666667], [19.718879270833327, 72.94697947916667], [19.719366041666664, 72.94487062500002], [19.719349375000004, 72.94192927083333], [19.719406770833338, 72.9397703125], [19.719529479166688, 72.93744500000001], [19.719611562500027, 72.93631010416667], [19.719679166666705, 72.93538739583335], [19.719638958333363, 72.93493739583333], [19.719557916666695, 72.93474760416669], [19.719398125000016, 72.93472927083334], [19.719141354166684, 72.93487364583333], [19.71876895833334, 72.93504520833336], [19.718051562500012, 72.93526677083335], [19.717225625000015, 72.93527864583335], [19.716043854166678, 72.93481802083333], [19.71479270833335, 72.93381333333333], [19.713411562500024, 72.93228302083334], [19.712330208333352, 72.93094437500001], [19.711390208333352, 72.92970072916665], [19.71067218750001, 72.928766875], [19.709490729166678, 72.9265067708333], [19.70862979166667, 72.92427510416664], [19.707205833333347, 72.9197058333333], [19.70631583333334, 72.91657645833331], [19.704973125000013, 72.91264635416665], [19.703461354166677, 72.91111010416665], [19.70131229166667, 72.90999052083333], [19.697965625, 72.90995541666665], [19.69529541666667, 72.91003833333333], [19.692448020833332, 72.91026177083334], [19.690509791666678, 72.91010937500003], [19.68785072916668, 72.90962197916669], [19.68528562500002, 72.90900958333336], [19.68162354166668, 72.90811718750001], [19.679321562500007, 72.90747947916665], [19.676892708333348, 72.90669260416666], [19.674386041666665, 72.90635697916666], [19.67237738095239, 72.90615511904764], [19.66908469696968, 72.90620075757575]],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.8, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(feature_group_9a6aae15a623777457112c112d567437);
+        
+    
+        var popup_d03c2444d69af1a0ec0ca623f5881698 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_452a73d7da009317594cf3aaaec885aa = $(`<div id="html_452a73d7da009317594cf3aaaec885aa" style="width: 100.0%; height: 100.0%;">Smoothed GPS Route</div>`)[0];
+                popup_d03c2444d69af1a0ec0ca623f5881698.setContent(html_452a73d7da009317594cf3aaaec885aa);
+            
+        
+
+        poly_line_153366ce7eac7129ba74f2501c39a822.bindPopup(popup_d03c2444d69af1a0ec0ca623f5881698)
+        ;
+
+        
+    
+    
+            feature_group_9a6aae15a623777457112c112d567437.addTo(map_f0dbdb70dc7a8daa3ae6773f89c4362a);
+        
+    
+            var feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_36a5af958e97725be08e0eb307873b7b = L.circleMarker(
+                [19.6613583333333, 73.1518583333333],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_e7f47999ca9c37bc7a6c873af76da352 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_224c04bfa928319d1f0cc235ae8d42c3 = $(`<div id="html_224c04bfa928319d1f0cc235ae8d42c3" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: aa6e23fb-fa1c-4e8b-917b-5a39b8945ffd<br>                     Time: 2025-11-13 04:46:31+00:00<br>                     Speed: 4.0 km/h<br>                     Acceleration: 0.0 m/s²<br>                     Deviation: 289.5 m                     </div>`)[0];
+                popup_e7f47999ca9c37bc7a6c873af76da352.setContent(html_224c04bfa928319d1f0cc235ae8d42c3);
+            
+        
+
+        circle_marker_36a5af958e97725be08e0eb307873b7b.bindPopup(popup_e7f47999ca9c37bc7a6c873af76da352)
+        ;
+
+        
+    
+    
+            var circle_marker_08cc43b0b0cda670f1093340ef09a48f = L.circleMarker(
+                [19.6631083333333, 73.16687],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_3cec40ecd39755b5c44079e865e0c172 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_940a102ebcbff5c0edb71ee0e28f89ea = $(`<div id="html_940a102ebcbff5c0edb71ee0e28f89ea" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 58532b97-65e4-4cc0-bcd7-8c7f23f6ab6f<br>                     Time: 2025-11-13 05:10:09+00:00<br>                     Speed: 155.3 km/h<br>                     Acceleration: 0.1 m/s²<br>                     Deviation: 19745.7 m                     </div>`)[0];
+                popup_3cec40ecd39755b5c44079e865e0c172.setContent(html_940a102ebcbff5c0edb71ee0e28f89ea);
+            
+        
+
+        circle_marker_08cc43b0b0cda670f1093340ef09a48f.bindPopup(popup_3cec40ecd39755b5c44079e865e0c172)
+        ;
+
+        
+    
+    
+            var circle_marker_ffc475be87a373246d2e23050f207fd7 = L.circleMarker(
+                [19.706217, 72.902158],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_eaa8951f11f63c8eaac3ac44a7374a25 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e2f3c03fef0d7a0a17189020046d72b8 = $(`<div id="html_e2f3c03fef0d7a0a17189020046d72b8" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 31966859-5c64-48c3-b866-0c3f94b2eb01<br>                     Time: 2025-11-13 05:21:01+00:00<br>                     Speed: 0.0 km/h<br>                     Acceleration: 0.1 m/s²<br>                     Deviation: 13674.2 m                     </div>`)[0];
+                popup_eaa8951f11f63c8eaac3ac44a7374a25.setContent(html_e2f3c03fef0d7a0a17189020046d72b8);
+            
+        
+
+        circle_marker_ffc475be87a373246d2e23050f207fd7.bindPopup(popup_eaa8951f11f63c8eaac3ac44a7374a25)
+        ;
+
+        
+    
+    
+            var circle_marker_5dc17930ad7cca858d4bbec44a6d91ca = L.circleMarker(
+                [19.7062166, 72.902158],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_83f59c5c0efcc164314b1971ef320160 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_699ec005ae72b0dadb39f110562549f7 = $(`<div id="html_699ec005ae72b0dadb39f110562549f7" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 89385f86-1c51-4e06-82b0-9a672330a5e4<br>                     Time: 2025-11-13 05:41:16+00:00<br>                     Speed: 324.0 km/h<br>                     Acceleration: 0.3 m/s²<br>                     Deviation: 18137.1 m                     </div>`)[0];
+                popup_83f59c5c0efcc164314b1971ef320160.setContent(html_699ec005ae72b0dadb39f110562549f7);
+            
+        
+
+        circle_marker_5dc17930ad7cca858d4bbec44a6d91ca.bindPopup(popup_83f59c5c0efcc164314b1971ef320160)
+        ;
+
+        
+    
+    
+            var circle_marker_20d8adf1774723946c7c8596bf353019 = L.circleMarker(
+                [19.665814, 73.159924],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_3871f1cfea824a37f8d4fc1d44469cfb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_85459550bafbe4ba955c08433c36d5d6 = $(`<div id="html_85459550bafbe4ba955c08433c36d5d6" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 638ca5b2-253a-4760-844c-dec0fcb4d766<br>                     Time: 2025-11-13 05:46:20+00:00<br>                     Speed: 0.0 km/h<br>                     Acceleration: 0.6 m/s²<br>                     Deviation: 8918.0 m                     </div>`)[0];
+                popup_3871f1cfea824a37f8d4fc1d44469cfb.setContent(html_85459550bafbe4ba955c08433c36d5d6);
+            
+        
+
+        circle_marker_20d8adf1774723946c7c8596bf353019.bindPopup(popup_3871f1cfea824a37f8d4fc1d44469cfb)
+        ;
+
+        
+    
+    
+            var circle_marker_a4d15e1e356b087917f99974d3c42943 = L.circleMarker(
+                [19.665814, 73.159924],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_20ba289e730a1407c261b3dd07aa2131 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5246d0cfa88fea7b98c3c7bdd4e86b2f = $(`<div id="html_5246d0cfa88fea7b98c3c7bdd4e86b2f" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 15c19377-0bd4-4c41-8aed-bf26b2690ec7<br>                     Time: 2025-11-13 05:48:47+00:00<br>                     Speed: 44.8 km/h<br>                     Acceleration: 0.1 m/s²<br>                     Deviation: 902.9 m                     </div>`)[0];
+                popup_20ba289e730a1407c261b3dd07aa2131.setContent(html_5246d0cfa88fea7b98c3c7bdd4e86b2f);
+            
+        
+
+        circle_marker_a4d15e1e356b087917f99974d3c42943.bindPopup(popup_20ba289e730a1407c261b3dd07aa2131)
+        ;
+
+        
+    
+    
+            var circle_marker_12d59feb1307e7bc98e620fafa1bb3cb = L.circleMarker(
+                [19.6530657, 73.1496241],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_71245c3908b2fa029052cab443306ccc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d0b4597d39618755e5eebed26ef5b628 = $(`<div id="html_d0b4597d39618755e5eebed26ef5b628" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: a8dafdb4-48e3-4e4e-a20c-b2f1beb5adb3<br>                     Time: 2025-11-13 05:51:10+00:00<br>                     Speed: 39.9 km/h<br>                     Acceleration: 0.0 m/s²<br>                     Deviation: 1158.1 m                     </div>`)[0];
+                popup_71245c3908b2fa029052cab443306ccc.setContent(html_d0b4597d39618755e5eebed26ef5b628);
+            
+        
+
+        circle_marker_12d59feb1307e7bc98e620fafa1bb3cb.bindPopup(popup_71245c3908b2fa029052cab443306ccc)
+        ;
+
+        
+    
+    
+            var circle_marker_4c525a2119638bf897dc5962d99171b3 = L.circleMarker(
+                [19.660102, 73.1526208],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_ace9e95009ac47d881892afcca8e9105 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1fd67aab693f5bda6b1e09e005f5bad5 = $(`<div id="html_1fd67aab693f5bda6b1e09e005f5bad5" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: ca3a8ae2-d455-45a0-84b3-ee84e613cd35<br>                     Time: 2025-11-13 05:52:26+00:00<br>                     Speed: 39.9 km/h<br>                     Acceleration: 0.0 m/s²<br>                     Deviation: 843.0 m                     </div>`)[0];
+                popup_ace9e95009ac47d881892afcca8e9105.setContent(html_1fd67aab693f5bda6b1e09e005f5bad5);
+            
+        
+
+        circle_marker_4c525a2119638bf897dc5962d99171b3.bindPopup(popup_ace9e95009ac47d881892afcca8e9105)
+        ;
+
+        
+    
+    
+            var circle_marker_93d3ae4153af418dd25134a0a71b3a41 = L.circleMarker(
+                [19.653066, 73.149624],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_0fd7ce093755b2cb8d769198d9c45949 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_193acb5f1e90fa13ce3dfd6c679672b9 = $(`<div id="html_193acb5f1e90fa13ce3dfd6c679672b9" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: de172a2c-f9be-406d-afc5-c6e7e07afc97<br>                     Time: 2025-11-13 05:53:42+00:00<br>                     Speed: 30.7 km/h<br>                     Acceleration: 0.0 m/s²<br>                     Deviation: 843.0 m                     </div>`)[0];
+                popup_0fd7ce093755b2cb8d769198d9c45949.setContent(html_193acb5f1e90fa13ce3dfd6c679672b9);
+            
+        
+
+        circle_marker_93d3ae4153af418dd25134a0a71b3a41.bindPopup(popup_0fd7ce093755b2cb8d769198d9c45949)
+        ;
+
+        
+    
+    
+            var circle_marker_481a9e19c55927c74f9952c53fc758ab = L.circleMarker(
+                [19.660102, 73.152621],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_af3f4cdeba8347dab1c9e8e3e43766c5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_84d075b037bd829b2ac6ff86e72e5831 = $(`<div id="html_84d075b037bd829b2ac6ff86e72e5831" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 4c1c8ab9-29dd-4a22-b90c-f9eb03261acf<br>                     Time: 2025-11-13 05:55:21+00:00<br>                     Speed: 13.0 km/h<br>                     Acceleration: 0.0 m/s²<br>                     Deviation: 968.9 m                     </div>`)[0];
+                popup_af3f4cdeba8347dab1c9e8e3e43766c5.setContent(html_84d075b037bd829b2ac6ff86e72e5831);
+            
+        
+
+        circle_marker_481a9e19c55927c74f9952c53fc758ab.bindPopup(popup_af3f4cdeba8347dab1c9e8e3e43766c5)
+        ;
+
+        
+    
+    
+            var circle_marker_00bc40e410b2a5b2b0858694dc063dc5 = L.circleMarker(
+                [19.652003, 73.133986],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_072faae88224c180af72ee0e7d9ebb7c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fe19bc171fb36796503bc7bbc0422b95 = $(`<div id="html_fe19bc171fb36796503bc7bbc0422b95" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: ce6288a5-0ede-491a-8b3f-d9b457f6b8c7<br>                     Time: 2025-11-13 06:05:15+00:00<br>                     Speed: 59.5 km/h<br>                     Acceleration: 0.4 m/s²<br>                     Deviation: 590.2 m                     </div>`)[0];
+                popup_072faae88224c180af72ee0e7d9ebb7c.setContent(html_fe19bc171fb36796503bc7bbc0422b95);
+            
+        
+
+        circle_marker_00bc40e410b2a5b2b0858694dc063dc5.bindPopup(popup_072faae88224c180af72ee0e7d9ebb7c)
+        ;
+
+        
+    
+    
+            var circle_marker_c7ca6b4efd6c2e7ea298589b38854104 = L.circleMarker(
+                [19.6702033333333, 73.0671583333333],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_46201b541765dc6d0d78c3fc67f8ea7c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5509dbca52cef3c2533b69d73f1f5299 = $(`<div id="html_5509dbca52cef3c2533b69d73f1f5299" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: f08c7375-d3ba-4a65-89ad-5509bb1f0c34<br>                     Time: 2025-11-13 06:33:42+00:00<br>                     Speed: 16.4 km/h<br>                     Acceleration: 0.0 m/s²<br>                     Deviation: 331.7 m                     </div>`)[0];
+                popup_46201b541765dc6d0d78c3fc67f8ea7c.setContent(html_5509dbca52cef3c2533b69d73f1f5299);
+            
+        
+
+        circle_marker_c7ca6b4efd6c2e7ea298589b38854104.bindPopup(popup_46201b541765dc6d0d78c3fc67f8ea7c)
+        ;
+
+        
+    
+    
+            var circle_marker_e857388a55877bfb1445539295345801 = L.circleMarker(
+                [19.6782702, 73.0731197],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_d2312f09bb21920a3cf9b0a1a4662f78 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0754a0e05bf781c8475ab44efe27b0a8 = $(`<div id="html_0754a0e05bf781c8475ab44efe27b0a8" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 596f56eb-4bd1-49cf-ba67-15fa82f9eba0<br>                     Time: 2025-11-13 06:37:42+00:00<br>                     Speed: 13.4 km/h<br>                     Acceleration: 0.0 m/s²<br>                     Deviation: 1180.2 m                     </div>`)[0];
+                popup_d2312f09bb21920a3cf9b0a1a4662f78.setContent(html_0754a0e05bf781c8475ab44efe27b0a8);
+            
+        
+
+        circle_marker_e857388a55877bfb1445539295345801.bindPopup(popup_d2312f09bb21920a3cf9b0a1a4662f78)
+        ;
+
+        
+    
+    
+            var circle_marker_b84383a05a355b7b9e3ec118542a4b46 = L.circleMarker(
+                [19.6615654, 73.0842156],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_3e3c7426366d5e4ae42dd836f2c5ca0f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_38427fd2f39cb280274078d76b104a2d = $(`<div id="html_38427fd2f39cb280274078d76b104a2d" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 6c85edc7-8131-4378-b920-39fbf6d29dab<br>                     Time: 2025-11-13 06:47:30+00:00<br>                     Speed: 13.2 km/h<br>                     Acceleration: 0.0 m/s²<br>                     Deviation: 2190.9 m                     </div>`)[0];
+                popup_3e3c7426366d5e4ae42dd836f2c5ca0f.setContent(html_38427fd2f39cb280274078d76b104a2d);
+            
+        
+
+        circle_marker_b84383a05a355b7b9e3ec118542a4b46.bindPopup(popup_3e3c7426366d5e4ae42dd836f2c5ca0f)
+        ;
+
+        
+    
+    
+            var circle_marker_2a8e20db7d3ccc9c652ef00aa596240a = L.circleMarker(
+                [19.67827, 73.07312],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_91315e2e37a09e832ae33af4b6361d79 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d93d66ac046a89313759890cbbb03df9 = $(`<div id="html_d93d66ac046a89313759890cbbb03df9" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: b272a20b-ca95-4eec-bd3c-74761e7d782e<br>                     Time: 2025-11-13 06:57:28+00:00<br>                     Speed: 0.0 km/h<br>                     Acceleration: 0.0 m/s²<br>                     Deviation: 1095.4 m                     </div>`)[0];
+                popup_91315e2e37a09e832ae33af4b6361d79.setContent(html_d93d66ac046a89313759890cbbb03df9);
+            
+        
+
+        circle_marker_2a8e20db7d3ccc9c652ef00aa596240a.bindPopup(popup_91315e2e37a09e832ae33af4b6361d79)
+        ;
+
+        
+    
+    
+            var circle_marker_16b0a94f44a6bb4c0cb908c4b072cdba = L.circleMarker(
+                [19.67827, 73.07312],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_b49cb231c4740119636491a1298bdfb7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8340f2ead8441e579741054cbb736461 = $(`<div id="html_8340f2ead8441e579741054cbb736461" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: d892522b-d927-4af1-ac74-2813fa61024a<br>                     Time: 2025-11-13 07:37:24+00:00<br>                     Speed: 13.3 km/h<br>                     Acceleration: 0.0 m/s²<br>                     Deviation: 1100.0 m                     </div>`)[0];
+                popup_b49cb231c4740119636491a1298bdfb7.setContent(html_8340f2ead8441e579741054cbb736461);
+            
+        
+
+        circle_marker_16b0a94f44a6bb4c0cb908c4b072cdba.bindPopup(popup_b49cb231c4740119636491a1298bdfb7)
+        ;
+
+        
+    
+    
+            var circle_marker_f521598701e6d7b92921c41726add536 = L.circleMarker(
+                [19.661565, 73.084216],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_008164acbcf95159cd7faf97d9532460 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7f3f4cb2c27a9fc1c41584b2913f3d83 = $(`<div id="html_7f3f4cb2c27a9fc1c41584b2913f3d83" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 5fd6873a-66d5-4792-ba16-3dd9c25a3453<br>                     Time: 2025-11-13 07:47:18+00:00<br>                     Speed: 51.6 km/h<br>                     Acceleration: 0.0 m/s²<br>                     Deviation: 4847.5 m                     </div>`)[0];
+                popup_008164acbcf95159cd7faf97d9532460.setContent(html_7f3f4cb2c27a9fc1c41584b2913f3d83);
+            
+        
+
+        circle_marker_f521598701e6d7b92921c41726add536.bindPopup(popup_008164acbcf95159cd7faf97d9532460)
+        ;
+
+        
+    
+    
+            var circle_marker_0728b25e27c6d40f4bc5060474efb002 = L.circleMarker(
+                [19.685104, 73.016928],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_b5ec969cce463e7e4d5a4b2634578097 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c13f978b395479bde2a27bac9c5f2bd6 = $(`<div id="html_c13f978b395479bde2a27bac9c5f2bd6" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 92b9d1e5-3e3f-4e1e-bbd6-67c10f8f7b70<br>                     Time: 2025-11-13 07:56:02+00:00<br>                     Speed: 92.2 km/h<br>                     Acceleration: 0.4 m/s²<br>                     Deviation: 1052.7 m                     </div>`)[0];
+                popup_b5ec969cce463e7e4d5a4b2634578097.setContent(html_c13f978b395479bde2a27bac9c5f2bd6);
+            
+        
+
+        circle_marker_0728b25e27c6d40f4bc5060474efb002.bindPopup(popup_b5ec969cce463e7e4d5a4b2634578097)
+        ;
+
+        
+    
+    
+            var circle_marker_085e0b2b18dccf3a37cadc0fd5395939 = L.circleMarker(
+                [19.67823, 73.018975],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_20eb365997104a8d612a5b19d3e8de41 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_602510d95c7ac6771410a13ac25df7e9 = $(`<div id="html_602510d95c7ac6771410a13ac25df7e9" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 03afbc33-9724-40c5-93e6-21a9f03f1cdd<br>                     Time: 2025-11-13 07:56:33+00:00<br>                     Speed: 30.6 km/h<br>                     Acceleration: 17.1 m/s²<br>                     Deviation: 29.9 m                     </div>`)[0];
+                popup_20eb365997104a8d612a5b19d3e8de41.setContent(html_602510d95c7ac6771410a13ac25df7e9);
+            
+        
+
+        circle_marker_085e0b2b18dccf3a37cadc0fd5395939.bindPopup(popup_20eb365997104a8d612a5b19d3e8de41)
+        ;
+
+        
+    
+    
+            var circle_marker_ce0038869a74e759e7c3a9d335d0a8c8 = L.circleMarker(
+                [19.705845, 72.9119733333333],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 5, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac);
+        
+    
+        var popup_d2a45f07d00463b54ae1302a1ac4b326 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e2397aa75aeeec67a7f502f72b28c7a0 = $(`<div id="html_e2397aa75aeeec67a7f502f72b28c7a0" style="width: 100.0%; height: 100.0%;">                     <b>Jitter Point</b><br>                     ID: 2dd6c916-9c37-41cd-b91b-d9bf63443a3c<br>                     Time: 2025-11-13 08:25:21+00:00<br>                     Speed: 46.6 km/h<br>                     Acceleration: 0.1 m/s²<br>                     Deviation: 108.2 m                     </div>`)[0];
+                popup_d2a45f07d00463b54ae1302a1ac4b326.setContent(html_e2397aa75aeeec67a7f502f72b28c7a0);
+            
+        
+
+        circle_marker_ce0038869a74e759e7c3a9d335d0a8c8.bindPopup(popup_d2a45f07d00463b54ae1302a1ac4b326)
+        ;
+
+        
+    
+    
+            feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac.addTo(map_f0dbdb70dc7a8daa3ae6773f89c4362a);
+        
+    
+            var feature_group_fcfa1b626e9ce56c1e132749197a9d4c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_36bea986994d26438c8a063774a0958a = L.circle(
+                [19.670149409722203, 73.0672104166667],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.3, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 20, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fcfa1b626e9ce56c1e132749197a9d4c);
+        
+    
+        var popup_04fcdb662ee81e2799e82e77162ef48b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_36c7199f1515534961116687eece5f3f = $(`<div id="html_36c7199f1515534961116687eece5f3f" style="width: 100.0%; height: 100.0%;">                 <b>Idling Cluster 1</b><br>                 Points: 6<br>                 Duration: 5.0 min<br>                 Start: 2025-11-13 06:24:55+00:00<br>                 End: 2025-11-13 06:29:52+00:00                 </div>`)[0];
+                popup_04fcdb662ee81e2799e82e77162ef48b.setContent(html_36c7199f1515534961116687eece5f3f);
+            
+        
+
+        circle_36bea986994d26438c8a063774a0958a.bindPopup(popup_04fcdb662ee81e2799e82e77162ef48b)
+        ;
+
+        
+    
+    
+            var circle_marker_54f3d6d1680489af3eeec950456f329d = L.circleMarker(
+                [19.670161145833326, 73.06738395833337],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fcfa1b626e9ce56c1e132749197a9d4c);
+        
+    
+        var popup_5db30ab15e7944f8e4641521f6946b66 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b7dfd50e0fba5413c4f59bfbcc7fc539 = $(`<div id="html_b7dfd50e0fba5413c4f59bfbcc7fc539" style="width: 100.0%; height: 100.0%;">Idling Point - Cluster 1</div>`)[0];
+                popup_5db30ab15e7944f8e4641521f6946b66.setContent(html_b7dfd50e0fba5413c4f59bfbcc7fc539);
+            
+        
+
+        circle_marker_54f3d6d1680489af3eeec950456f329d.bindPopup(popup_5db30ab15e7944f8e4641521f6946b66)
+        ;
+
+        
+    
+    
+            var circle_marker_453d889472556d0c539140da1035f430 = L.circleMarker(
+                [19.670153854166657, 73.06722697916669],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fcfa1b626e9ce56c1e132749197a9d4c);
+        
+    
+        var popup_b32a70e923369c367341ca5c8a1db718 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_917d3d273dac5c5cf7d9d115d54345a5 = $(`<div id="html_917d3d273dac5c5cf7d9d115d54345a5" style="width: 100.0%; height: 100.0%;">Idling Point - Cluster 1</div>`)[0];
+                popup_b32a70e923369c367341ca5c8a1db718.setContent(html_917d3d273dac5c5cf7d9d115d54345a5);
+            
+        
+
+        circle_marker_453d889472556d0c539140da1035f430.bindPopup(popup_b32a70e923369c367341ca5c8a1db718)
+        ;
+
+        
+    
+    
+            var circle_marker_6d350350347dbc324ea4730905ce72a9 = L.circleMarker(
+                [19.670145104166643, 73.06716479166668],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fcfa1b626e9ce56c1e132749197a9d4c);
+        
+    
+        var popup_189e48d594ecb3263824e2692ea3b31b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_587e4fcff6f9b60ba18691aaf89befa0 = $(`<div id="html_587e4fcff6f9b60ba18691aaf89befa0" style="width: 100.0%; height: 100.0%;">Idling Point - Cluster 1</div>`)[0];
+                popup_189e48d594ecb3263824e2692ea3b31b.setContent(html_587e4fcff6f9b60ba18691aaf89befa0);
+            
+        
+
+        circle_marker_6d350350347dbc324ea4730905ce72a9.bindPopup(popup_189e48d594ecb3263824e2692ea3b31b)
+        ;
+
+        
+    
+    
+            var circle_marker_a99ded473254d3ecae772b660d50888f = L.circleMarker(
+                [19.67014447916664, 73.0671619791667],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fcfa1b626e9ce56c1e132749197a9d4c);
+        
+    
+        var popup_b76a82a4db96c00f25ba649189d4f092 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_74ba994c58e26831e7cfe0f3ede3d65b = $(`<div id="html_74ba994c58e26831e7cfe0f3ede3d65b" style="width: 100.0%; height: 100.0%;">Idling Point - Cluster 1</div>`)[0];
+                popup_b76a82a4db96c00f25ba649189d4f092.setContent(html_74ba994c58e26831e7cfe0f3ede3d65b);
+            
+        
+
+        circle_marker_a99ded473254d3ecae772b660d50888f.bindPopup(popup_b76a82a4db96c00f25ba649189d4f092)
+        ;
+
+        
+    
+    
+            var circle_marker_357213b2b9b421b37f0f7563d1b5d748 = L.circleMarker(
+                [19.670143958333302, 73.06716187500004],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fcfa1b626e9ce56c1e132749197a9d4c);
+        
+    
+        var popup_ac39fb037350e05e801c7a8f13079325 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_49b25eed2d1e534164be6ac00b780a10 = $(`<div id="html_49b25eed2d1e534164be6ac00b780a10" style="width: 100.0%; height: 100.0%;">Idling Point - Cluster 1</div>`)[0];
+                popup_ac39fb037350e05e801c7a8f13079325.setContent(html_49b25eed2d1e534164be6ac00b780a10);
+            
+        
+
+        circle_marker_357213b2b9b421b37f0f7563d1b5d748.bindPopup(popup_ac39fb037350e05e801c7a8f13079325)
+        ;
+
+        
+    
+    
+            var circle_marker_f3d9e663eee7d932ed30a77517ec123f = L.circleMarker(
+                [19.67014791666664, 73.0671629166667],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fcfa1b626e9ce56c1e132749197a9d4c);
+        
+    
+        var popup_e93acf16c304a0fb2d85c5e3b3104de6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_16e4606b3ddcd11ade295288ff41e3fd = $(`<div id="html_16e4606b3ddcd11ade295288ff41e3fd" style="width: 100.0%; height: 100.0%;">Idling Point - Cluster 1</div>`)[0];
+                popup_e93acf16c304a0fb2d85c5e3b3104de6.setContent(html_16e4606b3ddcd11ade295288ff41e3fd);
+            
+        
+
+        circle_marker_f3d9e663eee7d932ed30a77517ec123f.bindPopup(popup_e93acf16c304a0fb2d85c5e3b3104de6)
+        ;
+
+        
+    
+    
+            feature_group_fcfa1b626e9ce56c1e132749197a9d4c.addTo(map_f0dbdb70dc7a8daa3ae6773f89c4362a);
+        
+    
+            var layer_control_ceb74b50241d8ea43342030e9d2d9544_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_4beedd7b1cdbe8e559ca9b7840382fc0,
+                    "Stamen Terrain" : tile_layer_73be2e31887f3e6f1a981f3f9cf0b36e,
+                    "CartoDB Positron" : tile_layer_d2592ed8d224082ea7de0f70e1e6873a,
+                },
+                overlays :  {
+                    "Original Route (with jitters)" : feature_group_71efea80417b03a2f7d9e4867a6b6f71,
+                    "Smoothed Route" : feature_group_9a6aae15a623777457112c112d567437,
+                    "Jitter Points" : feature_group_c7c611e0a233c7cc937d2ecfbc5c1fac,
+                    "Idling Points" : feature_group_fcfa1b626e9ce56c1e132749197a9d4c,
+                },
+            };
+            let layer_control_ceb74b50241d8ea43342030e9d2d9544 = L.control.layers(
+                layer_control_ceb74b50241d8ea43342030e9d2d9544_layers.base_layers,
+                layer_control_ceb74b50241d8ea43342030e9d2d9544_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_f0dbdb70dc7a8daa3ae6773f89c4362a);
+
+        
+</script>
+</html>
